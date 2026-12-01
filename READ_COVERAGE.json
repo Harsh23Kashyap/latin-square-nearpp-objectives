@@ -1,0 +1,72 @@
+{
+  "paper": {
+    "title": "Agentic Neurosymbolic Collaboration for Mathematical Discovery: A Case Study in Combinatorial Design",
+    "version": "arXiv 2603.08322v2",
+    "url": "https://arxiv.org/abs/2603.08322v2",
+    "pdf_sha256": "94b0f6eb66802c7cbf43652df6d6ba8897f4eb23c5de35a08d4300a4611c897a"
+  },
+  "read_on": "2026-12-01",
+  "how_read": "Full LaTeX source (main.tex, 1,347 lines, including blocks switched off with iffalse), rendered text of all 12 PDF pages, pages 1, 4, 8 and 9 viewed as images, both Zenodo supplement PDFs (2 and 3 pages) read in full.",
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Problem Setting",
+    "3 The Discovery Process (3.1 to 3.6)",
+    "4 The Mathematical Result (4.1 The Lower Bound, 4.2 The Matching Construction, 4.3 Formal Verification in Lean 4)",
+    "5 Analysis of the Discovery Process (5.1 Role Taxonomy, 5.2 Counterfactual Analysis)",
+    "6 Related Work",
+    "7 Conclusion",
+    "Acknowledgements",
+    "References"
+  ],
+  "pages_total": 12,
+  "pages_read": 12,
+  "pages_skimmed": 0,
+  "figures_total": 1,
+  "figures_inspected": [
+    "Figure 1, page 4: collaboration architecture and data flow (TikZ diagram), viewed as a page image",
+    "Table 1, page 8: near-PP existence, optimal imbalance and search time for n = 4 to 52, viewed as a page image; all 17 I* values checked against 4n(n-1)/9",
+    "Table 2, page 9: role taxonomy by discovery step, viewed as a page image"
+  ],
+  "supplements_read": [
+    {"file": "supplementary-timeline.pdf", "pages": 2, "sha256": "f32195fe211f595e8cb6cbf1c9378259d27a6053518cf1bbb3a22887c13ad949"},
+    {"file": "supplementary-excerpts.pdf", "pages": 3, "sha256": "6bb0be63c25b77d3d44e2229ca59e3b8ed883c5ad1ca165ba5b54648711d2cb1"}
+  ],
+  "code": {
+    "repo": "https://doi.org/10.5281/zenodo.20530914 (record 20530915, imbalance-proof.zip); the paper's search code is not released",
+    "commit": "no git commit published; archive md5 7a633adc920cba1ffb2c4d65e041e580, sha256 a2c4fde7ef54ccb306172eacf5a501602afa98cf602300db6325b2b96e6ed7c6",
+    "license": "CC-BY-4.0 (Zenodo record license)",
+    "files_read": [
+      {"path": "imbalance-proof/ImbalanceProof/Basic.lean", "lines": 343},
+      {"path": "imbalance-proof/README.md", "lines": 38},
+      {"path": "imbalance-proof/lake-manifest.json", "lines": 95},
+      {"path": "imbalance-proof/lakefile.toml", "lines": 18},
+      {"path": "imbalance-proof/lean-toolchain", "lines": 1},
+      {"path": "imbalance-proof/ImbalanceProof.lean", "lines": 1},
+      {"path": "imbalance-proof/.gitignore", "lines": 1},
+      {"path": "imbalance-proof/.github/workflows/lean_action_ci.yml", "lines": 21},
+      {"path": "imbalance-proof/.github/workflows/create-release.yml", "lines": 22},
+      {"path": "imbalance-proof/.github/workflows/update.yml", "lines": 41}
+    ],
+    "lines_read_total": 581
+  },
+  "excluded": [
+    {"path": "simulated annealing search code (Python with JIT)", "reason": "Not released: the Zenodo record holds only the Lean proof and two PDFs, and GitHub repository search found no repository. The search will be reimplemented from Definition 4 and Proposition 5."},
+    {"path": "Rust exhaustive enumerator and SageMath scripts", "reason": "Not released; they serve the perfect-permutation dead end and the algebraic analysis, not the near-PP result."},
+    {"path": "Mathlib v4.29.0-rc4 and the other lake-manifest dependencies", "reason": "Third-party Lean libraries outside the component; building them needs the Lean toolchain plus a Mathlib download, a compile-from-source setup this package avoids. Pins recorded in SOURCES.md."},
+    {"path": "main.bbl", "reason": "Bibliography source; the references were read on rendered pages 10 to 12 instead."},
+    {"path": "LLM agent sessions, multi-model review and memory files", "reason": "The logs are released only as excerpts in the supplement, and the models (Claude Opus 4.5 and four other frontier LLMs) are paid services this package does not use."}
+  ],
+  "open_questions": [
+    "Simulated annealing settings are unpublished (objective, moves, temperature schedule, restarts, runs per order), so Table 1 times cannot be matched, and they are non-monotone in n (74 s at 40, 139 s at 43, 31 s at 46).",
+    "The near-PPs behind Table 1 are not published, so each entry can be re-found but not checked as given; the verifier behind 'independently verified' is not described.",
+    "Lean covers Theorem 3 only; Proposition 5 and Theorem 6 (tightness up to n = 52) are not formalized.",
+    "Do near-PPs exist for n > 52? The excerpts record the question 'how far? n=100? 1000?' and the paper does not answer it.",
+    "Counting convention behind 'exactly 672' perfect permutations for n = 12 is not stated.",
+    "'I_weighted' in the inversion-map excerpt is undefined, so the Theta(n^3.6) claim cannot be tied to Eq. 1 without a check.",
+    "Session counts differ: about fifteen sessions over five days in the paper versus 30 sessions over six days in the supplement; the parity session is about one hour in the text and 0.1 h in the timeline.",
+    "Which result in Ramaswamy and Szeider (CP 2023) supports the statement that prior work did not reach the optimum at n = 10.",
+    "The character-sum 'fundamental barrier' for algebraic constructions is asserted without a proof in the paper."
+  ]
+}

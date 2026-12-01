@@ -1,0 +1,123 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 24 held-out seed pairs (orders 31, 34, 37 and 40, seeds 10 to 15), the mean log10 ratio of annealing moves, imbalance objective over near-PP objective, was 0.207 with a 95% interval of -0.251 to 0.664, so the comparison is inconclusive.",
+   "label": "actual local execution",
+   "evidence": ["results/extension/analysis.json#/mean_log10_ratio", "results/extension/analysis.json#/ci95", "results/extension/analysis.json#/verdict"],
+   "display_values": ["24", "31", "34", "37", "40", "10", "15", "0.207", "95%", "-0.251", "0.251", "0.664"]
+  },
+  {
+   "id": "C2",
+   "text": "The interval's half-width was 0.458, above the planned precision floor of 0.301 (log10 2), because the pooled within-order SD was 1.074 against 0.639 in development.",
+   "label": "actual local execution",
+   "evidence": ["results/extension/analysis.json#/half_width", "results/extension/analysis.json#/pooled_sd", "results/extension/analysis.json#/precision_floor_met", "results/dev-power.json#/sd_log10_ratio", "PROTOCOL.md"],
+   "display_values": ["0.458", "0.301", "2", "1.074", "0.639"]
+  },
+  {
+   "id": "C3",
+   "text": "The hypothesis, sealed before the run, was that the imbalance objective needs no more annealing moves than the paper's near-PP objective; the interval neither supports nor refutes it.",
+   "label": "locally frozen",
+   "evidence": ["PROTOCOL.md", "results/freeze.json", "results/extension/analysis.json#/verdict"],
+   "display_values": []
+  },
+  {
+   "id": "C4",
+   "text": "The near-PP objective, the paper's target and our control, reached a verified certificate in 19 of 24 calls, and the imbalance objective in 14 of 24.",
+   "label": "actual local execution",
+   "evidence": ["results/extension-secondary.json#/arms/nearpp/hits", "results/extension-secondary.json#/arms/imbalance/hits"],
+   "display_values": ["19", "24", "14"]
+  },
+  {
+   "id": "C5",
+   "text": "All 5 discordant pairs had the near-PP arm hitting and the imbalance arm not, below the protocol's 6-pair floor, so the hit rates carry no test.",
+   "label": "actual local execution",
+   "evidence": ["results/extension/analysis.json#/discordant_pairs", "results/extension/analysis.json#/discordant_favouring_nearpp", "PROTOCOL.md"],
+   "display_values": ["5", "6"]
+  },
+  {
+   "id": "C6",
+   "text": "15 of 48 calls reached the 30,000,000-move cap (5 of 24 near-PP, 10 of 24 imbalance); at order 40, 5 of 6 pairs had both arms at the cap, which pulls that order's mean toward 0.",
+   "label": "actual local execution",
+   "evidence": ["results/extension-secondary.json#/arms/nearpp/censored_at_cap", "results/extension-secondary.json#/arms/imbalance/censored_at_cap", "results/extension/analysis.json#/pairs"],
+   "display_values": ["15", "48", "30,000,000", "5", "24", "10", "40", "6", "0"]
+  },
+  {
+   "id": "C7",
+   "text": "The per-order mean log10 ratios were 0.308 at order 31, 0.260 at 34, 0.165 at 37 and 0.094 at 40, with 6 pairs per order.",
+   "label": "actual local execution",
+   "evidence": ["results/extension-secondary.json#/per_order_mean_log10_ratio"],
+   "display_values": ["0.308", "31", "0.260", "34", "0.165", "37", "0.094", "40", "6"]
+  },
+  {
+   "id": "C8",
+   "text": "Mean passes used were 5.2 of 15 allowed for the near-PP arm and 7.7 for the imbalance arm; median seconds per call were 4.8 and 11.7, recorded only and not compared with the paper's Table 1.",
+   "label": "actual local execution",
+   "evidence": ["results/extension-secondary.json#/arms/nearpp/passes_used/mean", "results/extension-secondary.json#/arms/imbalance/passes_used/mean", "results/extension-secondary.json#/arms/nearpp/seconds_per_call/median", "results/extension-secondary.json#/arms/imbalance/seconds_per_call/median"],
+   "display_values": ["5.2", "15", "7.7", "4.8", "11.7", "1"]
+  },
+  {
+   "id": "C9",
+   "text": "All 33 of 33 certificates passed the full-square imbalance check and the mechanism check, and 0 of 48 calls had a worker error or timeout.",
+   "label": "actual local execution",
+   "evidence": ["results/extension/analysis.json#/certificates_failing_check", "results/extension/analysis.json#/mechanism_check_failures", "results/extension-secondary.json#/arms/nearpp/worker_errors_or_timeouts", "results/extension-secondary.json#/arms/imbalance/worker_errors_or_timeouts"],
+   "display_values": ["33", "0", "48"]
+  },
+  {
+   "id": "C10",
+   "text": "A validator written separately from the search code passed 15 of 15 checks and rejected 10 of 10 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": ["results/extension-validation.json#/checks", "results/extension-validation.json#/corruption_tests"],
+   "display_values": ["15", "10"]
+  },
+  {
+   "id": "C11",
+   "text": "A clean rerun reproduced passes_used, moves_used, sigma and final_cost exactly for 48 of 48 calls, with the same interval and label.",
+   "label": "clean rerun",
+   "evidence": ["results/rerun.json#/matched", "results/rerun.json#/calls_compared", "results/rerun.json#/recomputed"],
+   "display_values": ["48"]
+  },
+  {
+   "id": "C12",
+   "text": "Over all 576 Latin squares of order 4, the minimum imbalance was 16/3, as the paper reports, with 288 of 576 squares at the minimum.",
+   "label": "actual local execution",
+   "evidence": ["results/baseline/summary.json#/order4", "BASELINE_FIDELITY.md"],
+   "display_values": ["576", "4", "16/3", "288"]
+  },
+  {
+   "id": "C13",
+   "text": "For Table 1 orders 4 to 28 (9 of the paper's 17 orders), 53 of 54 search calls found a near-PP, and all 53 certificates gave imbalance 4n(n-1)/9 exactly on the full square.",
+   "label": "actual local execution",
+   "evidence": ["results/baseline/summary.json#/per_order", "results/dev-power.json#/calls_found", "BASELINE_FIDELITY.md"],
+   "display_values": ["1", "4", "28", "9", "17", "53", "54"]
+  },
+  {
+   "id": "C14",
+   "text": "Outside the protocol, 33 of 33 evaluation certificates and 47 of 53 baseline certificates give a different imbalance when the square is built with sigma in place of sigma inverse.",
+   "label": "actual local execution",
+   "evidence": ["results/extension-secondary.json#/extra_not_in_protocol", "BASELINE_FIDELITY.md"],
+   "display_values": ["33", "47", "53"]
+  },
+  {
+   "id": "C15",
+   "text": "The comparison uses one annealing implementation with our own schedule, because the paper does not report its search settings and its search code is not released, so it describes this search on orders 31 to 40, not the paper's search, larger orders or existence beyond 52.",
+   "label": "locally frozen",
+   "evidence": ["PROTOCOL.md", "BASELINE_FIDELITY.md", "results/freeze.json"],
+   "display_values": ["31", "40", "52"]
+  },
+  {
+   "id": "C16",
+   "text": "Not run: Table 1 orders 43 to 52, an existence search beyond n = 52, a larger cohort that could meet the precision floor, the Lean proof build and the paper's LLM agent sessions.",
+   "label": "unrun",
+   "evidence": ["PROTOCOL.md", "results/dev-power.json#/extrapolated_median_moves_nearpp", "LOCAL_STATUS.json"],
+   "display_values": ["1", "43", "52"]
+  },
+  {
+   "id": "C17",
+   "text": "With one annealing search on held-out orders 31 to 40, the near-PP target and the plain imbalance target could not be told apart on moves to a certificate, so this study does not show that the parity insight sped up the search rather than only certifying that the value was optimal.",
+   "label": "actual local execution",
+   "evidence": ["results/extension/analysis.json#/verdict", "results/extension/analysis.json#/ci95", "SUBSTANCE.md"],
+   "display_values": ["31", "40"]
+  }
+ ]
+}

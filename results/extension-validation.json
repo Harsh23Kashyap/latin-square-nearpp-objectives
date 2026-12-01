@@ -1,0 +1,252 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "PROTOCOL.md": "bec09627a54d4360e73a14b6232380902344e9766c0fe45eef2964784ee26096",
+  "results/freeze.json": "1f41a5c981321caf224024a75e0a82bbb08d902124100ef0785a30f03a3555fa",
+  "results/extension/progress.jsonl": "7a47b28d2abc3bbdda5d91e8deb9ef3ef79a93fd0e5f3798da0abf4b098ab997",
+  "results/extension/analysis.json": "e0b3c106e7b5f207e3b7da4f5f68848d39d13c700bead112ab5e29fd28492469",
+  "results/extension-secondary.json": "243a3fd11deb334889797e072dcd05c908ae25742a0d4ea38c28686e2f52a4b6",
+  "results/extension-run.json": "9b08ed0724ac74fdc446bfa1eb43d0a2e6a08400044dd8032f77bc69d87e7627",
+  "results/extension/receipts/n031-imbalance-s10.json.gz": "7cd0a467fb6ebe9908f56bd4da3bfd23584ba19402fef6ed3c54d3d14f8360d5",
+  "results/extension/receipts/n031-imbalance-s11.json.gz": "bb9a469f2096ba7d4da89e1bfec6ae0a1b7071a177a0d833aea5752ec584474e",
+  "results/extension/receipts/n031-imbalance-s12.json.gz": "599e798182eab86972b99872706f60fa4f798b06c9be891b447d929e0ee089e5",
+  "results/extension/receipts/n031-imbalance-s13.json.gz": "3025418d7d4a3d6049c5fa9c9efb99ac074d35db16b07e6d634251b142a4ccd9",
+  "results/extension/receipts/n031-imbalance-s14.json.gz": "6485ec97529ac5e520218b483e4dd36bf40c9279475a4d55f26db5418df1f40c",
+  "results/extension/receipts/n031-imbalance-s15.json.gz": "dba28c1bda7d2ae3e8430c459c48bd88106b22561180b3b87f7a1f6e5c680dd0",
+  "results/extension/receipts/n031-nearpp-s10.json.gz": "011ed2620fd2575d1a41a26d5df7c5fff11dbc243ac4d465e60b4d5fb3d20f9e",
+  "results/extension/receipts/n031-nearpp-s11.json.gz": "3216fb2c93a8dd8dc07422ecdcfb0cd9859f06c174f7f2380fd6c9bd03da8b32",
+  "results/extension/receipts/n031-nearpp-s12.json.gz": "ca86148571bb730516569c64cb2e03e79fff2958533d1bcb977ac1966764632e",
+  "results/extension/receipts/n031-nearpp-s13.json.gz": "7500bdc48bcef47cf86b2c094f5cf32a5ddf4938e9f8fb01310f2c36b927b243",
+  "results/extension/receipts/n031-nearpp-s14.json.gz": "a641aa25e8496ec43e024463c241b904310a1ef400fa645da70830db3445ebe5",
+  "results/extension/receipts/n031-nearpp-s15.json.gz": "32fe9dfb5be901e40a468444d25b32060fac916af140a7ad4faf233bf0573777",
+  "results/extension/receipts/n034-imbalance-s10.json.gz": "ad8c3b3445de3368d30fc3e64f16d925bb57d814a8607510d327570ffaf41398",
+  "results/extension/receipts/n034-imbalance-s11.json.gz": "705f91ae5daf1b6c658dbb3cab076a26b28a41f915b4d5240d8db75a2988b958",
+  "results/extension/receipts/n034-imbalance-s12.json.gz": "633523bfb16dffa5c8a695a40ab694cd26f614cf178361da82603eeeb288786c",
+  "results/extension/receipts/n034-imbalance-s13.json.gz": "b1cd4ad7932eebb4b0a1448584c8d63058658575f18cf99d0aec52b1a37ef4fd",
+  "results/extension/receipts/n034-imbalance-s14.json.gz": "32775a9b3cd6b510e02b7334a2c767d504ab2750cbe10ebc3dd065a3695cf67c",
+  "results/extension/receipts/n034-imbalance-s15.json.gz": "42a84d2fb8a2fe69ac017683bd2c50bf0940914d867cc010baf76c64c7d11c13",
+  "results/extension/receipts/n034-nearpp-s10.json.gz": "7594c0cb2bae6a1bf94f7dd10443be5d698be95dfba4bff4dceea77afdff140a",
+  "results/extension/receipts/n034-nearpp-s11.json.gz": "b20e6f2a9d15f54b74db22f23ef0bf5dabf5c2795cf3025fccf4d20635a262a2",
+  "results/extension/receipts/n034-nearpp-s12.json.gz": "8febed943923dbbaefbe1bce3ccab512131a7f60b559f15afd4c9f5a5b79d588",
+  "results/extension/receipts/n034-nearpp-s13.json.gz": "41f407d69fb9b940e4154d9ea3353295aa32025438db00dc98326760ecc1b95e",
+  "results/extension/receipts/n034-nearpp-s14.json.gz": "86518c70a688310441bef14711f2a060bb723b87f732853e3359b4a107ff88c2",
+  "results/extension/receipts/n034-nearpp-s15.json.gz": "51bb6a42cf71e981dd87e5005d8aea47968d87db2919f7edadf41bd51280821c",
+  "results/extension/receipts/n037-imbalance-s10.json.gz": "64f5e50e379285b8acc2ce0470f1c167c35cb3e7183568b3e0292e5431e2f976",
+  "results/extension/receipts/n037-imbalance-s11.json.gz": "a8992ffb570cfd3bd0e754eff53a6d462fc5fdfe8b8f079e54d4c221382f5956",
+  "results/extension/receipts/n037-imbalance-s12.json.gz": "221d1e8dd20a808f34ac6dd7cb1c2504feafa715944a8a31b1a4920440b2fbc3",
+  "results/extension/receipts/n037-imbalance-s13.json.gz": "0473f3af99f7349638f94eaf9b9dd179ef63ce4419f564a415eabb04825bf6b8",
+  "results/extension/receipts/n037-imbalance-s14.json.gz": "d630704f4495773ca5008ad0a688a5c83cc061592984401cecc79ac7d9132c6e",
+  "results/extension/receipts/n037-imbalance-s15.json.gz": "28d8df075758664230709a80a41519d803d290415d082e4eceda3adaa8bd1a0b",
+  "results/extension/receipts/n037-nearpp-s10.json.gz": "1d070c55c9fae82cc7cb74f94f5270ab92f15ea51cacaeccf14915cd665057b1",
+  "results/extension/receipts/n037-nearpp-s11.json.gz": "3891cdecb6598b2b8960823451925b89dd72b3d5c7e3a395ae8605103a93f900",
+  "results/extension/receipts/n037-nearpp-s12.json.gz": "70eae5eb15d6dbc0be20987b205ae61c234412207e3c1fc1c2a8921a0f639bc1",
+  "results/extension/receipts/n037-nearpp-s13.json.gz": "352f8fe7a445344f8b6f7b0231b9200b657958bbde4e102cb211eaa38656d259",
+  "results/extension/receipts/n037-nearpp-s14.json.gz": "7f2461ede553011c08902bcdd21a73991b1f6e6ee4c2dc182a902b8517d52fb3",
+  "results/extension/receipts/n037-nearpp-s15.json.gz": "f0dec0e03c2b4f5c2c1ec730941cb20a8b052339eae96dae85deb1ff4c9ecbd0",
+  "results/extension/receipts/n040-imbalance-s10.json.gz": "8c55fcef51e67d69da530b56968f854693d7a02bfcc856bba32eb9c093dc7a00",
+  "results/extension/receipts/n040-imbalance-s11.json.gz": "13bcf3616cb850296ad6de0465204fd9269f0d237b3e9347b25796a53613b610",
+  "results/extension/receipts/n040-imbalance-s12.json.gz": "9431a7628aecd79fb22b459af13f498a6e18c846eff567871e5d2e629257d47b",
+  "results/extension/receipts/n040-imbalance-s13.json.gz": "50a8d86e6ccaf87a790f385128e504a8bd45c773ef8cb6e99f580bddf32afcca",
+  "results/extension/receipts/n040-imbalance-s14.json.gz": "8e20955fe7c7eb7e017798ca08ee480f9a7db88917554cc6cda171b390aab681",
+  "results/extension/receipts/n040-imbalance-s15.json.gz": "381fbfb7ed98ee0ac2d3566c5ae9d132c42e3cee9dd19d34cbb0ba05e826a0f3",
+  "results/extension/receipts/n040-nearpp-s10.json.gz": "c60af22e025c2421c9455ccb64155a329b6c7372aa1d6990fcc2993a39ec0a2b",
+  "results/extension/receipts/n040-nearpp-s11.json.gz": "3c4bc0db5688ff94e320b129144dcec910058af48fd82ab0c5bb0ae9d3f905b2",
+  "results/extension/receipts/n040-nearpp-s12.json.gz": "d5074cf4734abf9f55e5575ad9a7bca52531642590439960d2e71a41d312282f",
+  "results/extension/receipts/n040-nearpp-s13.json.gz": "3d3207c5e0d5584e18fd0b2495b8435a8fa6ee7daf8abda04f4cb6087414d9e1",
+  "results/extension/receipts/n040-nearpp-s14.json.gz": "ca3e602abbf35650554bf7bb8d77f63f1be0148ed04d8606d33f31db3866133e",
+  "results/extension/receipts/n040-nearpp-s15.json.gz": "1c15b3cafc10e7f6611c34155bdfac04d62636b93683198daea04e17a77aacbc"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: sealed files hash to results/freeze.json",
+   "ok": true,
+   "detail": "10 of 10 files match"
+  },
+  {
+   "name": "receipts: labels, schedule, exit status and input hashes",
+   "ok": true,
+   "detail": "48 receipts parsed, worker and sbls hashes equal the seal"
+  },
+  {
+   "name": "split: receipts are exactly the evaluation cohort",
+   "ok": true,
+   "detail": "48 of 48 expected calls present, 0 outside the cohort"
+  },
+  {
+   "name": "split: progress.jsonl rows are exactly the evaluation cohort",
+   "ok": true,
+   "detail": "48 rows"
+  },
+  {
+   "name": "identity: moves_used lies in the last pass used, misses use all 15 passes",
+   "ok": true,
+   "detail": "48 of 48"
+  },
+  {
+   "name": "progress.jsonl rows equal their receipts",
+   "ok": true,
+   "detail": "48 of 48"
+  },
+  {
+   "name": "certificates: full-square 3I = 4n(n-1)/3, Latin, near-PP (Proposition 5)",
+   "ok": true,
+   "detail": "33 of 33 pass"
+  },
+  {
+   "name": "mechanism check from PROTOCOL.md",
+   "ok": true,
+   "detail": "33 of 33 pass"
+  },
+  {
+   "name": "reported verification fields equal the recomputation",
+   "ok": true,
+   "detail": "33 of 33 certificates match on 12 fields"
+  },
+  {
+   "name": "analysis.json pairs equal the recomputed pairs",
+   "ok": true,
+   "detail": "24 of 24 pairs match"
+  },
+  {
+   "name": "primary endpoint: mean, interval, half-width, pooled SD, df",
+   "ok": true,
+   "detail": "recomputed mean 0.207, 95% interval -0.251 to 0.664, SD 1.074, df 20"
+  },
+  {
+   "name": "label and precision floor",
+   "ok": true,
+   "detail": "label inconclusive, precision floor met False, H supported False, H refuted False"
+  },
+  {
+   "name": "analysis.json counts",
+   "ok": true,
+   "detail": "discordant 5, favouring near-PP 5, orders [31, 34, 37, 40]"
+  },
+  {
+   "name": "extension-secondary.json counts",
+   "ok": true,
+   "detail": "hits near-PP 19 of 24, imbalance 14 of 24; censored 15 of 48; sigma in place of inverse changes 3I for 33 of 33"
+  },
+  {
+   "name": "extension-run.json receipt count",
+   "ok": true,
+   "detail": "48 recorded, 48 on disk"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: two calls exchange outputs",
+   "rejected": true,
+   "caught_by": [
+    "receipts: labels, schedule, exit status and input hashes",
+    "progress.jsonl rows equal their receipts",
+    "reported verification fields equal the recomputation",
+    "analysis.json pairs equal the recomputed pairs",
+    "primary endpoint: mean, interval, half-width, pooled SD, df"
+   ]
+  },
+  {
+   "name": "score change: one moves_used plus 1",
+   "rejected": true,
+   "caught_by": [
+    "progress.jsonl rows equal their receipts",
+    "analysis.json pairs equal the recomputed pairs",
+    "primary endpoint: mean, interval, half-width, pooled SD, df",
+    "extension-secondary.json counts"
+   ]
+  },
+  {
+   "name": "score change: reported primary endpoint plus 0.001",
+   "rejected": true,
+   "caught_by": [
+    "primary endpoint: mean, interval, half-width, pooled SD, df"
+   ]
+  },
+  {
+   "name": "membership change: one call removed",
+   "rejected": true,
+   "caught_by": [
+    "split: receipts are exactly the evaluation cohort"
+   ]
+  },
+  {
+   "name": "membership change: seed 15 relabelled as development seed 2",
+   "rejected": true,
+   "caught_by": [
+    "split: progress.jsonl rows are exactly the evaluation cohort",
+    "progress.jsonl rows equal their receipts",
+    "extension-secondary.json counts"
+   ]
+  },
+  {
+   "name": "label flip: arm imbalance to nearpp",
+   "rejected": true,
+   "caught_by": [
+    "split: progress.jsonl rows are exactly the evaluation cohort",
+    "progress.jsonl rows equal their receipts",
+    "reported verification fields equal the recomputation"
+   ]
+  },
+  {
+   "name": "label flip: found true to false",
+   "rejected": true,
+   "caught_by": [
+    "progress.jsonl rows equal their receipts"
+   ]
+  },
+  {
+   "name": "label flip: verdict",
+   "rejected": true,
+   "caught_by": [
+    "label and precision floor"
+   ]
+  },
+  {
+   "name": "certificate change: two sigma entries swapped in receipt and progress",
+   "rejected": true,
+   "caught_by": [
+    "certificates: full-square 3I = 4n(n-1)/3, Latin, near-PP (Proposition 5)",
+    "mechanism check from PROTOCOL.md",
+    "reported verification fields equal the recomputation",
+    "extension-secondary.json counts"
+   ]
+  },
+  {
+   "name": "hash change: sbls.py input hash in one receipt",
+   "rejected": true,
+   "caught_by": [
+    "receipts: labels, schedule, exit status and input hashes"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.20684385010542025,
+  "ci95": [
+   -0.25066170121141285,
+   0.6643494014222533
+  ],
+  "half_width": 0.45750555131683307,
+  "pooled_sd": 1.0744536483383946,
+  "df": 20,
+  "label": "inconclusive",
+  "precision_floor_met": false,
+  "per_order_mean_log10_ratio": {
+   "31": 0.3084984258830899,
+   "34": 0.2598981937442247,
+   "37": 0.165012852565898,
+   "40": 0.09396592822846843
+  },
+  "hits": {
+   "nearpp": 19,
+   "imbalance": 14
+  },
+  "censored_at_cap": 15,
+  "discordant_pairs": 5,
+  "certificates_verified": 33,
+  "mechanism_check_passed": 33,
+  "inverse_swap_changes_imbalance": 33
+ },
+ "t_quantile": "t(0.975, 20) = 2.086 as written in PROTOCOL.md"
+}

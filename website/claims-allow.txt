@@ -1,0 +1,3 @@
+# Structural tokens only.
+# 30000: the claims scan reads claim C6's own words "30,000,000-move cap" as 30,000 because of the hyphen; the value shown is C6's 30,000,000.
+30000

@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-012-prefs"],
+  "steps": [
+    {"name": "choose order 37 seed 12", "actions": [{"select": ["#order", "37"]}, {"select": ["#seed", "12"]}], "expect": [{"text": ["#pair-title", "Order 37, seed 12"]}, {"text": ["#arm-imbalance .build-result", "above the bound"]}]},
+    {"name": "build with sigma", "actions": [{"click": "[data-build=sigma]"}], "expect": [{"text": ["#arm-nearpp .build-result", "Built with sigma: .*above the bound"]}]},
+    {"name": "build with sigma inverse", "actions": [{"click": "[data-build=inverse]"}], "expect": [{"text": ["#arm-nearpp .build-result", "sigma inverse: .*meets the bound"]}]},
+    {"name": "pick a pair from the chart", "actions": [{"click": ".ratio-chart .dot[data-n='34'][data-seed='14']"}], "expect": [{"text": ["#pair-title", "Order 34, seed 14"]}]},
+    {"name": "open checks", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] .claims li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"select": ["#order", "40"]}, {"select": ["#seed", "15"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

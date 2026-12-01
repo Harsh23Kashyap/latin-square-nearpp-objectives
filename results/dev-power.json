@@ -1,0 +1,46 @@
+{
+ "pairs_used": 21,
+ "orders_used": [
+  10,
+  13,
+  16,
+  19,
+  22,
+  25,
+  28
+ ],
+ "mean_log10_ratio_imbalance_over_nearpp": -0.16,
+ "sd_log10_ratio": 0.639,
+ "pairs_needed_for_95ci_halfwidth_log10_2": 18,
+ "discordant_orders_found_vs_not": 0,
+ "discordant_calls": 1,
+ "calls": 54,
+ "calls_found": 53,
+ "median_moves_nearpp": {
+  "16": 2936,
+  "19": 3502,
+  "22": 28819,
+  "25": 21916,
+  "28": 164012
+ },
+ "log10_moves_per_order_unit_16_to_28": 0.146,
+ "extrapolated_median_moves_nearpp": {
+  "31": 448390,
+  "34": 1225845,
+  "37": 3351315,
+  "40": 9162104,
+  "52": 511817076,
+  "55": 1399247902,
+  "100": 4984172495367806
+ },
+ "nearest_circulant_value_above_bound3": "bound3 + 2n",
+ "seconds_total": 132.5,
+ "seconds_n28_calls": [
+  1.178,
+  2.701,
+  2.452,
+  1.728,
+  2.066,
+  2.295
+ ]
+}

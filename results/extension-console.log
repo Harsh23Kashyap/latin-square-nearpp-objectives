@@ -1,0 +1,4 @@
+started 2026-12-01T13:09:36+0530
+{"mean_log10_ratio": 0.20684385010542025, "ci95": [-0.25066170121141285, 0.6643494014222533], "half_width": 0.45750555131683307, "pooled_sd": 1.0744536483383946, "df": 20, "verdict": "inconclusive", "precision_floor_met": false, "discordant_pairs": 5, "discordant_favouring_nearpp": 5, "orders_with_certificate": [31, 34, 37, 40], "certificates_failing_check": [], "mechanism_check_failures": []}
+exit_code 0
+finished 2026-12-01T13:19:39+0530

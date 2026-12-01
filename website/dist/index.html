@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Near-PP or plain imbalance: a held-out search comparison for Latin square imbalance</title>
+  <meta name="description" content="An independent study of the near-PP search target from a paper on Latin square imbalance, with a seed-pair bench and a checked export.">
+  <script type="module" crossorigin src="/latin-square-nearpp-objectives/assets/main-ChQlAkPF.js"></script>
+  <link rel="stylesheet" crossorigin href="/latin-square-nearpp-objectives/assets/main-BPrsGjfY.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Latin square imbalance: two search targets</p>
+    <nav aria-label="Sections">
+      <a href="#paper">The paper</a>
+      <a href="#study">Our extension</a>
+      <a href="#bench">Application</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the certificate drawing, the chart and the seed-pair bench are not shown. The text on this page does not depend on them.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="first" aria-labelledby="question">
+        <div class="lede">
+          <p class="eyebrow">Question</p>
+          <h1 id="question">Does the paper's near-PP target find a minimum-imbalance Latin square in fewer annealing moves than the plain imbalance target?</h1>
+          <h2 class="setting">Held-out comparison: orders 31 to 40, 24 seed pairs</h2>
+          <p class="finding"><span data-claim="C1">On 24 held-out seed pairs (orders 31, 34, 37 and 40, seeds 10 to 15), the mean log10 ratio of annealing moves, imbalance objective over near-PP objective, was 0.207 with a 95% interval of -0.251 to 0.664, so the comparison is inconclusive.</span></p>
+          <p class="control"><span class="tag">Control</span> <span data-claim="C4">The near-PP objective, the paper's target and our control, reached a verified certificate in 19 of 24 calls, and the imbalance objective in 14 of 24.</span></p>
+          <p class="actions"><a class="button primary" href="#bench">Inspect a seed pair</a><a class="quiet-link" href="#paper">What the paper showed</a></p>
+        </div>
+        <figure class="saved" aria-labelledby="saved-caption">
+          <div id="saved-square" class="square-frame" role="img" aria-label="Circulant square built from the saved near-PP certificate"></div>
+          <div id="saved-barcode" class="barcode-frame"></div>
+          <figcaption id="saved-caption">Saved certificate from the near-PP arm, order 31, seed 10: the circulant square its permutation builds, and under it the shift barcode, one tick per shift, tall in blue where the shift sits at level a + 2. Blue cells in the square mark symbol 0, one in each row and column</figcaption>
+        </figure>
+      </section>
+
+      <section id="paper" class="band" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: a lower bound on Latin square imbalance, and squares that meet it</h2>
+        <div class="columns">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Xia, Gomes, Selman and Szeider study how evenly an n by n Latin square can spread its symbols across pairs of rows. For each pair of rows, add the column distances between equal symbols and measure how far that total is from n(n+1)/3; the imbalance I(L) sums this over all pairs of rows. For orders with n mod 3 = 1, the paper proves that I(L) is at least 4n(n-1)/9, by hand and in Lean 4, and reports a square that meets the bound for every such order up to 52 (its Table 1).</p>
+          </div>
+          <div>
+            <h3>Its method in plain terms</h3>
+            <p>The paper is a case study of an LLM agent, symbolic tools and a human working on the problem together. Row-pair distances are always even, so none can equal n(n+1)/3. A near-perfect permutation (near-PP) puts every shift of a circulant square on one of the two even levels next to that value, a or a + 2, and the paper's Proposition 5 shows that the square it builds then meets the bound exactly. Simulated annealing found the near-PPs in Table 1. The search code is not released, so this study reimplemented the search.</p>
+          </div>
+        </div>
+        <h3>Reproduction: order 4 exhaustively, and Table 1 orders 4 to 28</h3>
+        <ul class="claims">
+          <li><span data-claim="C12">Over all 576 Latin squares of order 4, the minimum imbalance was 16/3, as the paper reports, with 288 of 576 squares at the minimum.</span></li>
+          <li><span data-claim="C13">For Table 1 orders 4 to 28 (9 of the paper's 17 orders), 53 of 54 search calls found a near-PP, and all 53 certificates gave imbalance 4n(n-1)/9 exactly on the full square.</span></li>
+        </ul>
+        <p class="note">How close: both match the paper's values for the orders checked. Search times are not compared with Table 1, which comes from the paper's own machine and code.</p>
+      </section>
+
+      <section id="study" class="band" aria-labelledby="study-h">
+        <h2 id="study-h">Our extension: near-PP against plain imbalance on held-out orders 31 to 40</h2>
+        <p class="wide"><span data-claim="C3">The hypothesis, sealed before the run, was that the imbalance objective needs no more annealing moves than the paper's near-PP objective; the interval neither supports nor refutes it.</span></p>
+        <h3>Endpoint and precision, held-out orders 31 to 40</h3>
+        <p class="wide"><span data-claim="C2">The interval's half-width was 0.458, above the planned precision floor of 0.301 (log10 2), because the pooled within-order SD was 1.074 against 0.639 in development.</span></p>
+        <figure class="chart" aria-labelledby="chart-h">
+          <h3 id="chart-h">Paired move ratios, held-out orders 31 to 40 (24 seed pairs)</h3>
+          <div id="chart" class="scroll-region chart-frame" role="region" aria-label="Paired move ratio chart" tabindex="0"></div>
+          <figcaption><span data-claim="C7">The per-order mean log10 ratios were 0.308 at order 31, 0.260 at 34, 0.165 at 37 and 0.094 at 40, with 6 pairs per order.</span> Each dot is one seed pair; a ring marks a pair where at least one arm reached the move cap. Right of 0 means the imbalance target used more moves. Select a dot to open that pair in the bench.</figcaption>
+        </figure>
+        <h3>Censoring and hit rates, held-out orders 31 to 40</h3>
+        <ul class="claims">
+          <li><span data-claim="C6">15 of 48 calls reached the 30,000,000-move cap (5 of 24 near-PP, 10 of 24 imbalance); at order 40, 5 of 6 pairs had both arms at the cap, which pulls that order's mean toward 0.</span></li>
+          <li><span data-claim="C5">All 5 discordant pairs had the near-PP arm hitting and the imbalance arm not, below the protocol's 6-pair floor, so the hit rates carry no test.</span></li>
+        </ul>
+        <h3>What this does and does not show, held-out orders 31 to 40</h3>
+        <p class="wide"><span data-claim="C17">With one annealing search on held-out orders 31 to 40, the near-PP target and the plain imbalance target could not be told apart on moves to a certificate, so this study does not show that the parity insight sped up the search rather than only certifying that the value was optimal.</span></p>
+      </section>
+
+      <section id="bench" class="band bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Application: inspect one held-out seed pair, orders 31 to 40</h2>
+        <p class="wide">Pick an order and a seed. The bench shows both arms of that pair from its saved receipts, the shift barcode of each final permutation, and the imbalance of the square it builds. Export writes the pair with its provenance; <code>tools/check_export.py</code> rebuilds the square and checks it.</p>
+        <div class="bench-controls">
+          <label>Order <select id="order"></select></label>
+          <label>Seed <select id="seed"></select></label>
+          <div class="segmented" role="group" aria-label="How to build the square">
+            <button type="button" data-build="inverse" aria-pressed="true">Build with sigma inverse</button>
+            <button type="button" data-build="sigma" aria-pressed="false">Build with sigma</button>
+          </div>
+        </div>
+        <h3 id="pair-title" class="pair-title" aria-live="polite">Choose a pair</h3>
+        <p id="pair-ratio" class="pair-ratio"></p>
+        <div class="arms stack-grid">
+          <article class="arm" id="arm-nearpp" aria-labelledby="arm-nearpp-h">
+            <h4 id="arm-nearpp-h">Near-PP target (control, the paper's)</h4>
+            <dl class="pair-list"></dl>
+            <div class="barcode-frame"></div>
+            <p class="build-result"></p>
+          </article>
+          <article class="arm" id="arm-imbalance" aria-labelledby="arm-imbalance-h">
+            <h4 id="arm-imbalance-h">Plain imbalance target</h4>
+            <dl class="pair-list"></dl>
+            <div class="barcode-frame"></div>
+            <p class="build-result"></p>
+          </article>
+        </div>
+        <div class="bench-actions">
+          <button id="export" type="button" class="primary">Export this pair as JSON</button>
+          <button id="play" type="button">Step through the pairs</button>
+          <button id="pause" type="button" disabled>Pause</button>
+          <span id="playstate" class="playstate" aria-live="polite">stopped</span>
+        </div>
+      </section>
+
+      <section class="band disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Checks, limits, evidence and sources</h2>
+        <details>
+          <summary>Checks on the held-out run (48 calls)</summary>
+          <ul class="claims">
+            <li><span data-claim="C9">All 33 of 33 certificates passed the full-square imbalance check and the mechanism check, and 0 of 48 calls had a worker error or timeout.</span></li>
+            <li><span data-claim="C10">A validator written separately from the search code passed 15 of 15 checks and rejected 10 of 10 planted corruptions.</span></li>
+            <li><span data-claim="C11">A clean rerun reproduced passes_used, moves_used, sigma and final_cost exactly for 48 of 48 calls, with the same interval and label.</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sigma against sigma inverse, held-out and baseline certificates (outside the protocol)</summary>
+          <p><span data-claim="C14">Outside the protocol, 33 of 33 evaluation certificates and 47 of 53 baseline certificates give a different imbalance when the square is built with sigma in place of sigma inverse.</span> The paper names building with sigma in place of sigma inverse as one of the agent's errors; the bench's build switch shows the effect on any pair.</p>
+        </details>
+        <details>
+          <summary>Methods and limits of the held-out comparison</summary>
+          <ul class="claims">
+            <li><span data-claim="C15">The comparison uses one annealing implementation with our own schedule, because the paper does not report its search settings and its search code is not released, so it describes this search on orders 31 to 40, not the paper's search, larger orders or existence beyond 52.</span></li>
+            <li><span data-claim="C8">Mean passes used were 5.2 of 15 allowed for the near-PP arm and 7.7 for the imbalance arm; median seconds per call were 4.8 and 11.7, recorded only and not compared with the paper's Table 1.</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Not run</summary>
+          <p><span data-claim="C16">Not run: Table 1 orders 43 to 52, an existence search beyond n = 52, a larger cohort that could meet the precision floor, the Lean proof build and the paper's LLM agent sessions.</span></p>
+        </details>
+        <details>
+          <summary>Evidence files</summary>
+          <ul class="files">
+            <li><code>PROTOCOL.md</code> and <code>results/freeze.json</code>: the sealed question, cohort and endpoint</li>
+            <li><code>results/extension/analysis.json</code> and <code>results/extension-secondary.json</code>: the endpoint, pairs, hits and censoring</li>
+            <li><code>results/extension/receipts/</code>: one receipt per call, the source of every value in the bench</li>
+            <li><code>results/extension-validation.json</code>: the separate validator's checks and planted corruptions</li>
+            <li><code>results/rerun.json</code>: the clean rerun comparison</li>
+            <li><code>results/baseline/summary.json</code> and <code>BASELINE_FIDELITY.md</code>: the reproduction</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul class="files">
+            <li>Paper: Hai Xia, Carla P. Gomes, Bart Selman and Stefan Szeider, <a href="https://arxiv.org/abs/2603.08322v2">Agentic Neurosymbolic Collaboration for Mathematical Discovery: A Case Study in Combinatorial Design</a>, arXiv, version 2. Nothing from it is copied here beyond its definitions, stated in our words.</li>
+            <li>The paper's Lean proof archive on <a href="https://doi.org/10.5281/zenodo.20530914">Zenodo</a> (CC BY, per the record) was read, not built and not copied.</li>
+            <li>The search, validator and this site are our own code. The design review used Unslop by Damir Sokolovsky (CC BY), credited in THIRD_PARTY_NOTICES.md.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Agentic Neurosymbolic Collaboration for Mathematical Discovery: A Case Study in Combinatorial Design; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/latin-square-nearpp-objectives">Source and supplied research evidence</a></p></body>
+</html>

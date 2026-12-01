@@ -1,0 +1,65 @@
+{
+ "run_dir": "results/extension",
+ "calls": 48,
+ "arms": {
+  "nearpp": {
+   "calls": 24,
+   "hits": 19,
+   "censored_at_cap": 5,
+   "worker_errors_or_timeouts": 0,
+   "hits_by_order": {
+    "31": 6,
+    "34": 6,
+    "37": 6,
+    "40": 1
+   },
+   "passes_used": {
+    "mean": 5.166666666666667,
+    "max": 15,
+    "calls_over_1_pass": 16
+   },
+   "seconds_per_call": {
+    "median": 4.811,
+    "max": 28.281,
+    "total": 219.651
+   },
+   "certificates_passing_full_square_check": 19,
+   "certificates_passing_mechanism_check": 19
+  },
+  "imbalance": {
+   "calls": 24,
+   "hits": 14,
+   "censored_at_cap": 10,
+   "worker_errors_or_timeouts": 0,
+   "hits_by_order": {
+    "31": 6,
+    "34": 5,
+    "37": 3,
+    "40": 0
+   },
+   "passes_used": {
+    "mean": 7.666666666666667,
+    "max": 15,
+    "calls_over_1_pass": 18
+   },
+   "seconds_per_call": {
+    "median": 11.6675,
+    "max": 41.144,
+    "total": 335.904
+   },
+   "certificates_passing_full_square_check": 14,
+   "certificates_passing_mechanism_check": 14
+  }
+ },
+ "per_order_mean_log10_ratio": {
+  "31": 0.3084984258830899,
+  "34": 0.2598981937442247,
+  "37": 0.16501285256589798,
+  "40": 0.09396592822846843
+ },
+ "discordant_pairs": 5,
+ "extra_not_in_protocol": {
+  "certificates_whose_imbalance_changes_with_sigma_in_place_of_inverse": 33,
+  "certificates": 33
+ }
+}
