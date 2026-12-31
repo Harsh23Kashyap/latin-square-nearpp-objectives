@@ -1,5 +1,7 @@
 # Near-PP versus imbalance objectives for balanced Latin squares
 
+[Study website](https://harsh23kashyap.github.io/latin-square-nearpp-objectives/)
+
 An independent study of "Agentic Neurosymbolic Collaboration for Mathematical Discovery: A Case Study in Combinatorial Design" (Hai Xia, Carla P. Gomes, Bart Selman, Stefan Szeider; arXiv 2603.08322v2, NeSy 2026). The paper proves that every Latin square of order n with n mod 3 = 1 has imbalance at least 4n(n-1)/9, and shows the bound is tight for the 17 orders 4 to 52 by finding near-perfect permutations (near-PPs) with simulated annealing. Its search code is not released, so the search here is our reimplementation. All runs are local CPU runs from 2026-12-01.
 
 ## The question
