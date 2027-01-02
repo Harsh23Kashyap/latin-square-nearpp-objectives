@@ -29,11 +29,13 @@
         <div class="lede">
           <p class="eyebrow">Study</p>
           <h1 id="question">Annealing targets for Latin squares</h1>
-<details class="study-question"><summary>Read the full question</summary><p>Compare how many annealing moves each objective needs to reach a Latin square with minimum imbalance.</p></details>
-          <h2 class="setting">Held-out comparison: orders 31 to 40, 24 seed pairs</h2>
+          <p>Across <strong>24 held-out seed pairs</strong>, the comparison was inconclusive on which objective reaches a minimum-imbalance square in fewer moves.</p>
+          <p class="actions"><a class="button primary" href="#bench">Compare moves on a saved seed pair</a><a class="quiet-link" href="#paper">What the paper showed</a></p>
+          <details class="study-question">
+            <summary>See the interval and control</summary>
           <p class="finding">{{C1}}</p>
           <p class="control"><span class="tag">Control</span> {{C4}}</p>
-          <p class="actions"><a class="button primary" href="#bench">Inspect a seed pair</a><a class="quiet-link" href="#paper">What the paper showed</a></p>
+          </details>
         </div>
         <figure class="saved" aria-labelledby="saved-caption">
           <div id="saved-square" class="square-frame" role="img" aria-label="Circulant square built from the saved near-PP certificate"></div>
@@ -81,7 +83,7 @@
         <p class="wide">{{C17}}</p>
       </section>
 
-      <section id="bench" class="band bench" aria-labelledby="bench-h">
+      <section id="bench" tabindex="-1" class="band bench" aria-labelledby="bench-h">
         <h2 id="bench-h">Application: inspect one held-out seed pair, orders 31 to 40</h2>
         <p class="wide">Pick an order and a seed. The bench shows both arms of that pair from its saved receipts, the shift barcode of each final permutation, and the imbalance of the square it builds. Export writes the pair with its provenance; <code>tools/check_export.py</code> rebuilds the square and checks it.</p>
         <div class="bench-controls">

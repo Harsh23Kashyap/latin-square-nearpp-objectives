@@ -31,11 +31,13 @@
         <div class="lede">
           <p class="eyebrow">Study</p>
           <h1 id="question">Annealing targets for Latin squares</h1>
-<details class="study-question"><summary>Read the full question</summary><p>Compare how many annealing moves each objective needs to reach a Latin square with minimum imbalance.</p></details>
-          <h2 class="setting">Held-out comparison: orders 31 to 40, 24 seed pairs</h2>
+          <p>Across <strong>24 held-out seed pairs</strong>, the comparison was inconclusive on which objective reaches a minimum-imbalance square in fewer moves.</p>
+          <p class="actions"><a class="button primary" href="#bench">Compare moves on a saved seed pair</a><a class="quiet-link" href="#paper">What the paper showed</a></p>
+          <details class="study-question">
+            <summary>See the interval and control</summary>
           <p class="finding"><span data-claim="C1">On 24 held-out seed pairs (orders 31, 34, 37 and 40, seeds 10 to 15), the mean log10 ratio of annealing moves, imbalance objective over near-PP objective, was 0.207 with a 95% interval of -0.251 to 0.664, so the comparison is inconclusive.</span></p>
           <p class="control"><span class="tag">Control</span> <span data-claim="C4">The near-PP objective, the paper's target and our control, reached a verified certificate in 19 of 24 calls, and the imbalance objective in 14 of 24.</span></p>
-          <p class="actions"><a class="button primary" href="#bench">Inspect a seed pair</a><a class="quiet-link" href="#paper">What the paper showed</a></p>
+          </details>
         </div>
         <figure class="saved" aria-labelledby="saved-caption">
           <div id="saved-square" class="square-frame" role="img" aria-label="Circulant square built from the saved near-PP certificate"></div>
@@ -83,7 +85,7 @@
         <p class="wide"><span data-claim="C17">With one annealing search on held-out orders 31 to 40, the near-PP target and the plain imbalance target could not be told apart on moves to a certificate, so this study does not show that the parity insight sped up the search rather than only certifying that the value was optimal.</span></p>
       </section>
 
-      <section id="bench" class="band bench" aria-labelledby="bench-h">
+      <section id="bench" tabindex="-1" class="band bench" aria-labelledby="bench-h">
         <h2 id="bench-h">Application: inspect one held-out seed pair, orders 31 to 40</h2>
         <p class="wide">Pick an order and a seed. The bench shows both arms of that pair from its saved receipts, the shift barcode of each final permutation, and the imbalance of the square it builds. Export writes the pair with its provenance; <code>tools/check_export.py</code> rebuilds the square and checks it.</p>
         <div class="bench-controls">
